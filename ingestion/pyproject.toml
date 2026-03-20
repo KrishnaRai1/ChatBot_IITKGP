@@ -1,0 +1,14 @@
+[project]
+name = "ingestion"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "chromadb>=1.5.4",
+    "docling>=2.77.0",
+    "numpy>=2.4.3",
+    "pypdfium2>=5.6.0",
+    "sentence-transformers>=5.2.3",
+    "tqdm>=4.67.3",
+]
