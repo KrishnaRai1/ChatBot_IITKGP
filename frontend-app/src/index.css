@@ -1,0 +1,47 @@
+/* CSS Custom Properties and Global Resets */
+:root {
+  --bg-dark-color: #1a233b;
+  --bg-gradient: linear-gradient(135deg, #132238 0%, #2f61a1 50%, #59a6fe 100%);
+  --navbar-bg: #111a2f;
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  --accent-color: #3b82f6;
+  --accent-hover: #2563eb;
+  --card-bg: #1b2131;
+  --card-border: #2a3147;
+  --badge-bg: #4c2f21;
+  --badge-text: #fc9b5b;
+}
+
+:root[class="light-theme"] {
+  --bg-dark-color: #f3f4f6;
+  --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  --navbar-bg: #ffffff;
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --accent-color: #2563eb;
+  --accent-hover: #1d4ed8;
+  --card-bg: #ffffff;
+  --card-border: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg-dark-color);
+  background-image: var(--bg-gradient);
+  color: var(--text-primary);
+  min-height: 100vh;
+  margin: 0;
+}
+
+.layout-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}

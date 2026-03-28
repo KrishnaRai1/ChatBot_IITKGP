@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-from typing import List, Optional
+from typing import List, Dict, Optional
 import time
 
 from rag_bridge import ask, find_matching_collections
@@ -14,16 +14,15 @@ app = FastAPI(
     version     = "1.0.0",
 )
 
-# Allow frontend dev server (adjust origins in production)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins     = ["*"],   # tighten this to your frontend URL in prod
+    allow_origins     = ["*"],
     allow_credentials = True,
     allow_methods     = ["*"],
     allow_headers     = ["*"],
 )
 
-# ─── Degree options (single source of truth) ──────────────────────────────────
+# ─── Degree options ───────────────────────────────────────────────────────────
 
 VALID_DEGREES = ["UG", "PG", "PhD", "M.Tech", "MBA", "MCP", "MDM", "Other"]
 
@@ -42,10 +41,15 @@ class SourceItem(BaseModel):
     text          : str
 
 
+class HistoryItem(BaseModel):
+    role   : str   # "user" or "assistant"
+    content: str
+
+
 class QueryRequest(BaseModel):
-    degree  : str = Field(..., example="UG",
-                          description="Degree program selected by user")
-    question: str = Field(..., example="What is the minimum attendance requirement?")
+    degree  : str             = Field(..., example="UG")
+    question: str             = Field(..., example="What is the minimum attendance requirement?")
+    history : List[HistoryItem] = Field(default=[], description="Previous turns in the conversation")
 
 
 class QueryResponse(BaseModel):
@@ -65,31 +69,21 @@ class HealthResponse(BaseModel):
 
 @app.get("/health", response_model=HealthResponse, tags=["Health"])
 def health():
-    """Simple health check for the frontend to ping on load."""
     return {"status": "ok", "message": "RAG backend is running."}
 
 
 @app.get("/degrees", response_model=DegreesResponse, tags=["Config"])
 def get_degrees():
-    """
-    Returns the list of available degree options.
-    Frontend uses this to populate the degree selector on first load.
-    """
     return {"degrees": VALID_DEGREES}
 
 
 @app.get("/degrees/{degree}/collections", tags=["Config"])
 def get_collections_for_degree(degree: str):
-    """
-    Returns which ChromaDB collections are available for a given degree.
-    Frontend can use this to warn the user if no documents are loaded yet.
-    """
     if degree not in VALID_DEGREES:
         raise HTTPException(
             status_code=422,
             detail=f"Invalid degree '{degree}'. Valid options: {VALID_DEGREES}"
         )
-
     collections = find_matching_collections(degree)
     return {
         "degree"     : degree,
@@ -105,9 +99,9 @@ def get_collections_for_degree(degree: str):
 @app.post("/query", response_model=QueryResponse, tags=["RAG"])
 def query(body: QueryRequest):
     """
-    Main RAG endpoint.
-    Receives degree + question from the frontend chat panel,
-    runs the full RAG pipeline, and returns the answer with sources.
+    Main RAG endpoint with in-chat memory.
+    Frontend must pass the full conversation history on each request.
+    The backend is stateless — history lives on the frontend side.
     """
     if body.degree not in VALID_DEGREES:
         raise HTTPException(
@@ -118,7 +112,6 @@ def query(body: QueryRequest):
     if not body.question.strip():
         raise HTTPException(status_code=400, detail="Question cannot be empty.")
 
-    # Check collections exist before running pipeline
     collections = find_matching_collections(body.degree)
     if not collections:
         raise HTTPException(
@@ -126,9 +119,11 @@ def query(body: QueryRequest):
             detail=f"No documents found for degree '{body.degree}'. Please ingest relevant PDFs first."
         )
 
-    # Run RAG pipeline
-    start  = time.perf_counter()
-    answer, sources = ask(body.degree, body.question)
+    # Convert history pydantic models to plain dicts for rag_bridge
+    history = [{"role": h.role, "content": h.content} for h in body.history]
+
+    start      = time.perf_counter()
+    answer, sources = ask(body.degree, body.question, history)
     elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
 
     return QueryResponse(

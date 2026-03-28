@@ -174,7 +174,6 @@ _llm = ChatOllama(
     api_key  = os.getenv("OLLAMA_API_KEY"),
     temperature = 0.1,
 )
-
 SYSTEM_PROMPT = """You are a helpful assistant answering questions about university regulations.
 You answer ONLY from the provided context. 
 Try to understand the user query, and based on the context, answer it to the best of your abilities, else
