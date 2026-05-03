@@ -26,7 +26,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Hero />} />
           <Route path="/about" element={<SamplePage title="About" />} />
-          <Route path="/academic-units" element={<SamplePage title="Academic Units" />} />
+          <Route path="/academics" element={<SamplePage title="Academics" />} />
           <Route path="/information" element={<SamplePage title="Information" />} />
           <Route path="/programs" element={<SamplePage title="Programs" />} />
           <Route path="/documents" element={<SamplePage title="Documents" />} />
