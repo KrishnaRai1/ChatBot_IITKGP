@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
-import styles from '@/styles/Carousel.module.css';
+import '@fortawesome/fontawesome-free/css/all.min.css';
 
 const Carousel = ({
 	data = [],
@@ -83,21 +82,17 @@ const Carousel = ({
 
 	return (
 		<div
-			className={styles['container']}
+			className="carousel-container"
 			onMouseEnter={() => setIsHovering(true)}
 			onMouseLeave={() => setIsHovering(false)}
 		>
-			<div className={styles['carousel-container']}>
-                <Image
-                    src="/assets/icons/left-arrow.svg"
-                    alt="left arrow"
-                    width={30}
-                    height={30}
-                    className={styles['arrow']}
-                    onClick={movePrev}
-                />
+				<i 
+					className="fa-solid fa-chevron-left carousel-arrow"
+					style={{ left: 70 }}
+					onClick={movePrev}
+				/>
                 <div
-                    className={styles['slider']}
+                    className="carousel-slider"
                     ref={sliderRef}
                     style={{
                         maxWidth: sliderWidth,
@@ -105,24 +100,23 @@ const Carousel = ({
                     }}
                 >
                     {data.map((dataObj, _idx) =>
-                        <div className={styles['card-container']} key={dataObj.id}>
-                            <Image
+                        <div 
+							className="carousel-card-container"
+							key={dataObj.id}
+						>
+                            <img
                                 src={dataObj.src}
-                                className={styles['card-image']}
+                                className="carousel-card-image"
                                 draggable={false}
                             />
                         </div>
                     )}
                 </div>
-                <Image
-                    src="/assets/icons/right-arrow.svg"
-                    alt="right arrow"
-                    width={30}
-                    height={30}
-                    className={styles['arrow']}
-                    onClick={moveNext}
-                />
-            </div>
+				<i 
+					className="fa-solid fa-chevron-right carousel-arrow"
+					style={{right: 70}}
+					onClick={moveNext}
+				/>
 		</div>
 	);
 };

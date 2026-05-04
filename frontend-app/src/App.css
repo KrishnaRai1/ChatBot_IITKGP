@@ -89,7 +89,7 @@
 }
 
 /* Hero Section */
-.hero {
+.hero-container .hero {
   flex: 1;
   display: flex;
   padding: 4rem 10%;
@@ -420,4 +420,57 @@
   border-top: 1px solid var(--card-border);
   color: var(--text-secondary);
   font-size: 0.8rem;
+}
+
+/* Carousel Styles */
+.carousel-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  width: 100%;
+  user-select: none;
+	-webkit-user-select: none;
+	-ms-user-select: none;
+  position: relative;
+  z-index: 2;
+}
+
+
+.carousel-arrow {
+  position: absolute;
+  min-width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  
+  display: flex;
+  align-content: center;
+  justify-content: center;
+
+  color: rgba(255, 255, 255, 0.7);
+  background-color: rgba(0, 0, 0, 0.3);
+  font-size: 15px;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel-arrow:hover {
+  cursor: pointer;
+}
+
+.carousel-slider {
+  display: flex;
+  overflow-x: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  height: fit-content;
+}
+
+.carousel-card-image {
+  width: 100vw;
+  height: auto;
+  object-fit: fill;
 }
