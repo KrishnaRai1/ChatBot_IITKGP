@@ -15,7 +15,7 @@ function Navbar({ toggleTheme }) {
             </div>
             <nav className="nav-links">
                 <Link to="/about">About</Link>
-                <Link to="/academic-units">Academic Units</Link>
+                <Link to="/academics">Academics</Link>
                 <Link to="/information">Information</Link>
                 <Link to="/programs">Programs</Link>
                 <Link to="/documents">Documents</Link>
