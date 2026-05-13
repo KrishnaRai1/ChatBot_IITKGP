@@ -4,7 +4,7 @@ import './App.css';
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero';
 import Chatbot from './components/Chatbot';
-import Footer from './components/Footer';
+import Footer from './components/Footer/Footer';
 import SamplePage from './pages/SamplePage';
 
 function App() {
