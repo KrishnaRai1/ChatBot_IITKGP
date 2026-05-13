@@ -102,7 +102,7 @@
 	padding: 0.5rem 0.85rem;
 	font-size: 0.88rem;
 	font-weight: 600;
-	color: var(--primary-light);
+	color: var(--text-primary);
 	border-radius: var(--radius);
 	transition: all var(--transition);
 	letter-spacing: 0.01em;
@@ -110,8 +110,8 @@
 }
 
 .navLink:hover {
-	color: var(--secondary);
-	background: var(--border);
+	color: var(--primary);
+	background: var(--border-light);
 }
 
 .navLink.active {

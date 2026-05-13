@@ -1,4 +1,4 @@
-//import usePageTitle from '../hooks/usePageTitle';
+import usePageTitle from '../hooks/usePageTitle';
 import QuoteBar from '../components/QuoteBar/QuoteBar';
 import SectionPreview from '../components/SectionPreview/SectionPreview';
 
@@ -62,7 +62,7 @@ const sections = [
 ];
 
 export default function Home() {
-	//usePageTitle(null);
+	usePageTitle(null);
 	return (
 		<div>
 			<QuoteBar quoteIndex={0} />

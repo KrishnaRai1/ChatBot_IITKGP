@@ -131,28 +131,28 @@ button {
 	--shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
 }
 
-body[class="dark-theme"] {
+.dark-theme body {
 	background: var(--bg);
 	color: var(--text-primary);
 }
 
-h1[class="dark-theme"],
-h2[class="dark-theme"],
-h3[class="dark-theme"],
-h4[class="dark-theme"] {
+.dark-theme h1,
+.dark-theme h2,
+.dark-theme h3,
+.dark-theme h4 {
 	color: var(--text-primary);
 }
 
-a[class="dark-theme"] {
+.dark-theme a {
 	color: var(--primary-light);
 }
 
-a:hover[class="dark-theme"] {
+.dark-theme a:hover {
 	color: var(--secondary-light);
 }
 
-a.cta[class="dark-theme"],
-[class*="cta"] {
+.dark-theme a.cta,
+.dark-theme [class*="cta"] {
 	color: white;
 }
 

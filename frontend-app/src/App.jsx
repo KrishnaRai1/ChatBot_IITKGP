@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route} from 'react-router-dom';
 import './App.css';
 import Navbar from './components/Navbar/Navbar';
-import Hero from './components/Hero';
 import Home from './pages/Home';
+import About from './pages/About'
 import Chatbot from './components/Chatbot';
 import Footer from './components/Footer/Footer';
 import SamplePage from './pages/SamplePage';
@@ -26,7 +26,7 @@ function App() {
         <Navbar toggleTheme={toggleTheme} theme={theme} />
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/about" element={<SamplePage title="About" />} />
+          <Route path="/about" element={<About />} />
           <Route path="/academic-units" element={<SamplePage title="Academic Units" />} />
           <Route path="/information" element={<SamplePage title="Information" />} />
           <Route path="/programs" element={<SamplePage title="Programs" />} />
