@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "category": "Admissions",
+    "question": "How do I apply for a PhD programme at IIT Kharagpur?",
+    "answer": "Applications for the PhD programme are accepted twice a year. You can apply through the official admissions portal. Candidates must meet minimum qualification criteria and appear for a written test and/or interview."
+  },
+  {
+    "id": 2,
+    "category": "Admissions",
+    "question": "What are the eligibility criteria for Postgraduate programmes?",
+    "answer": "For MTech and MS programmes, candidates must hold a BE/BTech or equivalent degree with a minimum CGPA of 6.5/10. GATE score is mandatory for most programmes. International students may apply under separate eligibility norms."
+  },
+  {
+    "id": 3,
+    "category": "Academic Rules",
+    "question": "What is the minimum attendance requirement?",
+    "answer": "Students must maintain a minimum of 75% attendance in each course. Students falling below this threshold may be debarred from appearing in end-semester examinations."
+  },
+  {
+    "id": 4,
+    "category": "Academic Rules",
+    "question": "What is the Early Exit policy for PhD scholars?",
+    "answer": "PhD scholars who have completed minimum credit requirements and have publications meeting the institute's norms may apply for early exit. The request must be recommended by the supervisor and approved by the Academic Senate."
+  },
+  {
+    "id": 5,
+    "category": "Fellowship",
+    "question": "What fellowships are available for research scholars?",
+    "answer": "Research scholars may be eligible for PMRF, GATE-based stipends, institute fellowships, and externally-funded project assistantships. The amount and eligibility vary by funding source."
+  },
+  {
+    "id": 6,
+    "category": "Documents",
+    "question": "How do I obtain my degree certificate or transcript?",
+    "answer": "Degree certificates are issued at the annual convocation. Provisional certificates are issued upon completion of all requirements. Transcripts can be requested via the academic section portal with applicable fees."
+  },
+  {
+    "id": 7,
+    "category": "Documents",
+    "question": "How do I apply for a No Objection Certificate (NOC)?",
+    "answer": "NOC requests can be submitted through the academic section. Students must fill the prescribed form, obtain supervisor approval (for research scholars), and submit it to the academic section at least two weeks in advance."
+  },
+  {
+    "id": 8,
+    "category": "Internship",
+    "question": "Are internships allowed during the academic year?",
+    "answer": "Internships during vacation periods are generally permitted. Internships during the semester require prior approval from the academic section and the faculty advisor. A formal internship report must be submitted upon completion."
+  }
+]
