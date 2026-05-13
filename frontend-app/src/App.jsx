@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route} from 'react-router-dom';
-import './App.css';
 import Navbar from './components/Navbar/Navbar';
 import Home from './pages/Home';
 import About from './pages/About';
@@ -11,7 +10,7 @@ import Documents from './pages/Documents';
 import News from './pages/News';
 import FAQ from './pages/FAQ';
 import Contact from './pages/Contact';
-import Chatbot from './components/Chatbot';
+import Chatbot from './components/Chatbot/Chatbot';
 import Footer from './components/Footer/Footer';
 
 function App() {
