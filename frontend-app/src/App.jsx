@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero';
+import Home from './pages/Home';
 import Chatbot from './components/Chatbot';
 import Footer from './components/Footer/Footer';
 import SamplePage from './pages/SamplePage';
@@ -24,7 +25,7 @@ function App() {
       <div className="page-layout">
         <Navbar toggleTheme={toggleTheme} theme={theme} />
         <Routes>
-          <Route path="/" element={<Hero />} />
+          <Route path="/" element={<Home />} />
           <Route path="/about" element={<SamplePage title="About" />} />
           <Route path="/academic-units" element={<SamplePage title="Academic Units" />} />
           <Route path="/information" element={<SamplePage title="Information" />} />
