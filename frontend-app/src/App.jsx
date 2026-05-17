@@ -1,17 +1,11 @@
 import { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route} from 'react-router-dom';
-import Navbar from './components/Navbar/Navbar';
-import Home from './pages/Home';
-import About from './pages/About';
-import AcademicUnits from './pages/AcademicUnits';
-import Information from './pages/Information';
-import Programs from './pages/Programs';
-import Documents from './pages/Documents';
-import News from './pages/News';
-import FAQ from './pages/FAQ';
-import Contact from './pages/Contact';
-import Chatbot from './components/Chatbot/Chatbot';
-import Footer from './components/Footer/Footer';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import './App.css';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import Chatbot from './components/Chatbot';
+import Footer from './components/Footer';
+import SamplePage from './pages/SamplePage';
 
 function App() {
   const [theme, setTheme] = useState('dark');
@@ -27,18 +21,17 @@ function App() {
 
   return (
     <Router>
-      <div className="page-layout">
-        <Navbar toggleTheme={toggleTheme} theme={theme} />
+      <div className="layout-container">
+        <Navbar toggleTheme={toggleTheme} />
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/academic-units" element={<AcademicUnits />} />
-          <Route path="/information" element={<Information />} />
-          <Route path="/programs" element={<Programs />} />
-          <Route path="/documents" element={<Documents />} />
-          <Route path="/news" element={<News />} />
-          <Route path="/faq" element={<FAQ />} />
-          <Route path="/contact" element={<Contact />} />
+          <Route path="/" element={<Hero />} />
+          <Route path="/about" element={<SamplePage title="About" />} />
+          <Route path="/academic-units" element={<SamplePage title="Academic Units" />} />
+          <Route path="/information" element={<SamplePage title="Information" />} />
+          <Route path="/programs" element={<SamplePage title="Programs" />} />
+          <Route path="/documents" element={<SamplePage title="Documents" />} />
+          <Route path="/news" element={<SamplePage title="News" />} />
+          <Route path="/faq" element={<SamplePage title="FAQ" />} />
         </Routes>
         <Chatbot />
         <Footer />
