@@ -1,159 +1,47 @@
 /* CSS Custom Properties and Global Resets */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap');
-
 :root {
-	--primary: #1a3a6b;
-	--primary-dark: #0f2347;
-	--primary-light: #2a5298;
-	--secondary: #dd7127;
-	--secondary-light: #f0914d;
-	--secondary-dark: #b85a1a;
-	--bg: #f0f4ff;
-	--bg-white: #fffcfb;
-	--bg-card: #eff4ff;
-	--text-primary: #1a2340;
-	--text-secondary: #4a5568;
-	--text-muted: #718096;
-	--border: #dde3ef;
-	--border-light: #7f9cdf;
-	--shadow-sm: 0 1px 4px rgba(26,58,107,0.08);
-	--shadow-md: 0 4px 16px rgba(26,58,107,0.12);
-	--shadow-lg: 0 8px 32px rgba(26,58,107,0.16);
-	--radius: 8px;
-	--radius-lg: 14px;
-	--font-display: 'Playfair Display', Georgia, serif;
-	--font-body: 'Source Sans 3', sans-serif;
-	--transition: 0.3s ease-out;
+  --bg-dark-color: #1a233b;
+  --bg-gradient: linear-gradient(135deg, #132238 0%, #2f61a1 50%, #59a6fe 100%);
+  --navbar-bg: #111a2f;
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  --accent-color: #3b82f6;
+  --accent-hover: #2563eb;
+  --card-bg: #1b2131;
+  --card-border: #2a3147;
+  --badge-bg: #4c2f21;
+  --badge-text: #fc9b5b;
 }
 
-*, *::before, *::after {
-	box-sizing: border-box;
-	margin: 0;
-	padding: 0;
+:root[class="light-theme"] {
+  --bg-dark-color: #f3f4f6;
+  --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  --navbar-bg: #ffffff;
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --accent-color: #2563eb;
+  --accent-hover: #1d4ed8;
+  --card-bg: #ffffff;
+  --card-border: #e5e7eb;
 }
 
-html {
-	scroll-behavior: smooth;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-	font-family: var(--font-body);
-	background: var(--bg);
-	color: var(--text-primary);
-	line-height: 1.65;
-	min-height: 100vh;
-	font-size: 16px;
-	-webkit-font-smoothing: antialiased;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg-dark-color);
+  background-image: var(--bg-gradient);
+  color: var(--text-primary);
+  min-height: 100vh;
+  margin: 0;
 }
 
-h1, h2, h3, h4 {
-	font-family: var(--font-display);
-	color: var(--primary-dark);
-	line-height: 1.2;
+.layout-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
-
-a {
-	color: var(--primary);
-	text-decoration: none;
-	transition: color var(--transition);
-}
-
-a:hover {
-	color: var(--secondary-dark);
-}
-
-img {
-	max-width: 100%;
-	display: block;
-}
-
-button {
-	font-family: var(--font-body);
-	cursor: pointer;
-}
-
-.container {
-	max-width: 95vw;
-	margin: 0 auto;
-	padding: 0 min(2rem, 20px);
-}
-
-.page-layout {
-	min-height: 100vh;
-	display: flex;
-	flex-direction: column;
-}
-
-.page-main {
-	flex: 1;
-}
-
-/* Utility */
-.section-title {
-	font-size: 2rem;
-	color: var(--primary-dark);
-	margin-bottom: 0.4rem;
-}
-
-.section-subtitle {
-	color: var(--text-secondary);
-	font-size: 1.05rem;
-	margin-bottom: 2rem;
-}
-
-.divider {
-	width: 56px;
-	height: 4px;
-	background: linear-gradient(90deg, var(--secondary), var(--secondary-light));
-	border-radius: 2px;
-	margin-bottom: 1.5rem;
-}
-
-
-/* ── Dark mode ── */
-:root[class="dark-theme"] {
-	--primary: #2d5799;
-	--primary-dark: #0e1c35;
-	--primary-light: #60a2ff;
-	--secondary: #e07830;
-	--secondary-light: #f0914d;
-	--secondary-dark: #b85a1a;
-	--bg: #0f1117;
-	--bg-white: #1a1d27;
-	--bg-card: #1e2130;
-	--text-primary: #e8eaf0;
-	--text-secondary: #9aa3b8;
-	--text-muted: #6b7490;
-	--border: #2a2f42;
-	--border-light: #171c35;
-	--shadow-sm: 0 1px 4px rgba(0,0,0,0.3);
-	--shadow-md: 0 4px 16px rgba(0,0,0,0.4);
-	--shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
-}
-
-.dark-theme body {
-	background: var(--bg);
-	color: var(--text-primary);
-}
-
-.dark-theme h1,
-.dark-theme h2,
-.dark-theme h3,
-.dark-theme h4 {
-	color: var(--text-primary);
-}
-
-.dark-theme a {
-	color: var(--primary-light);
-}
-
-.dark-theme a:hover {
-	color: var(--secondary-light);
-}
-
-.dark-theme a.cta,
-.dark-theme [class*="cta"] {
-	color: white;
-}
-
-
