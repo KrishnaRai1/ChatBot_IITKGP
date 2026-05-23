@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import '@fortawesome/fontawesome-free/css/all.min.css';
+import styles from './Carousel.module.css'
 
 const Carousel = ({
 	data = [],
@@ -82,17 +83,17 @@ const Carousel = ({
 
 	return (
 		<div
-			className="carousel-container"
+			className={styles['carousel-container']}
 			onMouseEnter={() => setIsHovering(true)}
 			onMouseLeave={() => setIsHovering(false)}
 		>
 				<i 
-					className="fa-solid fa-chevron-left carousel-arrow"
+					className={`fa-solid fa-chevron-left ${styles['carousel-arrow']}`}
 					style={{ left: 70 }}
 					onClick={movePrev}
 				/>
                 <div
-                    className="carousel-slider"
+                    className={styles['carousel-slider']}
                     ref={sliderRef}
                     style={{
                         maxWidth: sliderWidth,
@@ -101,19 +102,19 @@ const Carousel = ({
                 >
                     {data.map((dataObj, _idx) =>
                         <div 
-							className="carousel-card-container"
+							className={styles['carousel-card-container']}
 							key={dataObj.id}
 						>
                             <img
                                 src={dataObj.src}
-                                className="carousel-card-image"
+                                className={styles['carousel-card-image']}
                                 draggable={false}
                             />
                         </div>
                     )}
                 </div>
 				<i 
-					className="fa-solid fa-chevron-right carousel-arrow"
+					className={`fa-solid fa-chevron-right ${styles['carousel-arrow']}`}
 					style={{right: 70}}
 					onClick={moveNext}
 				/>
