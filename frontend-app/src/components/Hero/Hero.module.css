@@ -1,0 +1,28 @@
+.container {
+	background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-light) 100%);
+	padding: 3rem 0;
+	gap: 2vw;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.carousel-container {
+	width: 69vw;
+	height: auto;
+	overflow: hidden;
+	border-radius: 12px;
+}
+
+@media (max-width: 1200px) {
+	.container {
+		padding: 2rem 0;
+		gap: 2rem;
+	}
+	.carousel-container {
+		width: 100vw;
+		border-radius: 0px;
+		overflow: visible;
+	}
+}
