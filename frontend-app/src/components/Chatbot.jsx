@@ -7,6 +7,7 @@ function Chatbot() {
     const [degrees, setDegrees] = useState([]);
     const [selectedDegree, setSelectedDegree] = useState('');
     const [question, setQuestion] = useState('');
+    const [configId, setConfigId] = useState('default');
     const [messages, setMessages] = useState([
         { role: 'bot', text: 'Hello! How can I help you today? Please select your degree and ask your question.' }
     ]);
@@ -14,13 +15,14 @@ function Chatbot() {
     const messagesEndRef = useRef(null);
 
     useEffect(() => {
-        // Fetch degrees on mount
+        // Fetch degrees and config_id on mount
         fetch(`${API_BASE}/degrees`)
             .then(res => res.json())
             .then(data => {
                 if (data.degrees) setDegrees(data.degrees);
+                if (data.config_id) setConfigId(data.config_id);
             })
-            .catch(err => console.error('Failed to load degrees:', err));
+            .catch(err => console.error('Failed to load settings:', err));
     }, []);
 
     useEffect(() => {
@@ -43,7 +45,11 @@ function Chatbot() {
             const res = await fetch(`${API_BASE}/query`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ degree: selectedDegree, question: userQ })
+                body: JSON.stringify({
+                    degree: selectedDegree,
+                    question: userQ,
+                    config_id: configId
+                })
             });
 
             if (!res.ok) {

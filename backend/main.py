@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 from typing import List, Dict, Optional
 import time
 
-from rag_bridge import ask, find_matching_collections
+from rag_db_bridge import ask, find_matching_collections
 
 # ─── App ──────────────────────────────────────────────────────────────────────
 
@@ -26,10 +26,14 @@ app.add_middleware(
 
 VALID_DEGREES = ["UG", "PG", "PhD", "M.Tech", "MBA", "MCP", "MDM", "Other"]
 
+# Global counter for conversations (increments on every frontend refresh/load)
+SESSION_COUNTER = 0
+
 # ─── Schemas ──────────────────────────────────────────────────────────────────
 
 class DegreesResponse(BaseModel):
     degrees: List[str]
+    config_id: str
 
 
 class SourceItem(BaseModel):
@@ -47,9 +51,10 @@ class HistoryItem(BaseModel):
 
 
 class QueryRequest(BaseModel):
-    degree  : str             = Field(..., example="UG")
-    question: str             = Field(..., example="What is the minimum attendance requirement?")
-    history : List[HistoryItem] = Field(default=[], description="Previous turns in the conversation")
+    degree   : str             = Field(..., example="UG")
+    question : str             = Field(..., example="What is the minimum attendance requirement?")
+    history  : List[HistoryItem] = Field(default=[], description="Previous turns in the conversation")
+    config_id: str             = Field(default="default", description="Conversation configuration ID")
 
 
 class QueryResponse(BaseModel):
@@ -74,7 +79,13 @@ def health():
 
 @app.get("/degrees", response_model=DegreesResponse, tags=["Config"])
 def get_degrees():
-    return {"degrees": VALID_DEGREES}
+    global SESSION_COUNTER
+    SESSION_COUNTER += 1
+    new_config_id = str(SESSION_COUNTER)
+    return {
+        "degrees": VALID_DEGREES,
+        "config_id": new_config_id
+    }
 
 
 @app.get("/degrees/{degree}/collections", tags=["Config"])
@@ -123,7 +134,7 @@ def query(body: QueryRequest):
     history = [{"role": h.role, "content": h.content} for h in body.history]
 
     start      = time.perf_counter()
-    answer, sources = ask(body.degree, body.question, history)
+    answer, sources = ask(body.degree, body.question, history, body.config_id)
     elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
 
     return QueryResponse(
