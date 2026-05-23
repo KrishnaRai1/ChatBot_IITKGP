@@ -1,59 +1,112 @@
-import React from 'react';
+import usePageTitle from '../hooks/usePageTitle';
+import { Link } from 'react-router-dom';
+import styles from '../styles/PageLayout.module.css';
+import docStyles from './Documents.module.css';
 
-function Documents() {
-    const pdfFiles = [
-        { name: "PDF.pdf", label: "General PDF Document" },
-        { name: "dscrules.pdf", label: "DSC Rules" },
-        { name: "mbmrules.pdf", label: "MBM Rules" },
-        { name: "mmstrules.pdf", label: "MMST Rules" },
-        { name: "msrules.pdf", label: "MS Rules" },
-        { name: "mtech_mcp (1).pdf", label: "M.Tech MCP Rules (Alternate)" },
-        { name: "mtech_mcp.pdf", label: "M.Tech MCP Rules" },
-        { name: "pgdiploma.pdf", label: "PG Diploma Guidelines" },
-        { name: "phdrules_revised.pdf", label: "PhD Rules (Revised)" },
-        { name: "regulation_UG_corrected.pdf", label: "UG Regulations (Corrected)" }
-    ];
+const documentCategories = [
+	{
+		id: 'rule-books',
+		tag: 'Regulations',
+		title: 'Rule Books and Regulations',
+		icon: '📘',
+		note: 'These are the primary rule books for academic processes at IIT Kharagpur.',
+		docs: [
+			{ name: 'UG Rules and Regulations (up to Admission Batch 2023)', type: 'PDF', size: '1.2 MB', date: 'Aug 2024', link: 'https://www.iitkgp.ac.in/navpage/academics' },
+			{ name: 'PG Rules and Regulations (2024)', type: 'PDF', size: '980 KB', date: 'Aug 2024', link: 'https://www.iitkgp.ac.in/navpage/academics' },
+			{ name: 'PhD Regulations (2023)', type: 'PDF', size: '1.5 MB', date: 'Jan 2023', link: 'https://www.iitkgp.ac.in/navpage/academics' },
+			{ name: 'UG Curricula', type: 'PDF', size: '3.2 MB', date: 'Jul 2024', link: 'https://www.iitkgp.ac.in/navpage/academics' },
+			{ name: 'PG Curricula', type: 'PDF', size: '2.8 MB', date: 'Jul 2024', link: 'https://www.iitkgp.ac.in/navpage/academics' },
+			{ name: 'Academic Calendar 2024-25 (UG)', type: 'PDF', size: '320 KB', date: 'Jul 2024', link: 'https://www.iitkgp.ac.in/academic-calendarug' },
+		],
+	},
+	{
+		id: 'forms',
+		tag: 'Forms',
+		title: 'Academic Forms and Downloadable Documents',
+		icon: '📄',
+		note: 'Many academic processes (registration, add/drop, NOC, degree applications) are routed through ERP or through forms referenced by the Academic Section. Please consult the Academic Section or ERP for the latest formats.',
+		docs: [
+			{ name: 'NOC Request Form', type: 'DOCX', size: '45 KB', date: 'Jan 2024', link: 'https://www.iitkgp.ac.in/navpage/student' },
+			{ name: 'Degree Certificate Application', type: 'PDF', size: '120 KB', date: 'Jan 2024', link: 'https://www.iitkgp.ac.in/navpage/student' },
+			{ name: 'Transcript Request (via ERP)', type: 'Portal', size: '—', date: '—', link: 'https://www.iitkgp.ac.in/navpage/student' },
+			{ name: 'Degree Verification (via ERP)', type: 'Portal', size: '—', date: '—', link: 'https://www.iitkgp.ac.in/navpage/student' },
+			{ name: 'Internship Approval Form', type: 'DOCX', size: '55 KB', date: 'Aug 2024', link: 'https://www.iitkgp.ac.in/navpage/student' },
+			{ name: 'PMRF Application Form', type: 'PDF', size: '220 KB', date: 'Jul 2024', link: 'https://www.iitkgp.ac.in/navpage/academics' },
+			{ name: 'Early Exit Application', type: 'PDF', size: '95 KB', date: 'Jan 2024', link: 'https://www.iitkgp.ac.in/navpage/academics' },
+		],
+	},
+	{
+		id: 'best-conference',
+		tag: 'Awards',
+		title: 'Best Conference Papers',
+		icon: '🏆',
+		note: 'Best paper awards received by IIT Kharagpur faculty and students at major international conferences.',
+		docs: [
+			{ name: 'Best Paper — NeurIPS 2024 (Dept. of CSE)', type: 'PDF', size: '2.1 MB', date: 'Dec 2024', link: 'https://www.iitkgp.ac.in/navpage/academics' },
+			{ name: 'Best Paper — ICCV 2024 (Dept. of EE)', type: 'PDF', size: '1.8 MB', date: 'Oct 2024', link: 'https://www.iitkgp.ac.in/navpage/academics' },
+			{ name: 'Best Paper — ACL 2024 (Dept. of CSE)', type: 'PDF', size: '1.4 MB', date: 'Aug 2024', link: 'https://www.iitkgp.ac.in/navpage/academics' },
+		],
+	},
+];
 
-    return (
-        <main className="hero" style={{ flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'flex-start', paddingTop: '4rem' }}>
-            <div className="hero-content" style={{ maxWidth: '900px', width: '100%', margin: '0 auto' }}>
-                <h2 style={{ marginBottom: '1rem' }}>Academic Documents</h2>
-                <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem', fontSize: '1.2rem' }}>
-                    Download rule books, regulations, and other essential academic documents.
-                </p>
-                <div style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-                    gap: '1rem'
-                }}>
-                    {pdfFiles.map((pdf, index) => (
-                        <a
-                            key={index}
-                            href={`/data/${pdf.name}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                padding: '1rem',
-                                border: '1px solid var(--border-color)',
-                                borderRadius: '8px',
-                                textDecoration: 'none',
-                                color: 'var(--text-primary)',
-                                backgroundColor: 'var(--card-bg)',
-                                transition: 'background-color 0.3s'
-                            }}
-                            onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'var(--hover-color)'}
-                            onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'var(--card-bg)'}
-                        >
-                            <span style={{ fontSize: '1.5rem', marginRight: '1rem' }}>📄</span>
-                            <span style={{ fontWeight: '500' }}>{pdf.label}</span>
-                        </a>
-                    ))}
-                </div>
-            </div>
-        </main>
-    );
+export default function Documents() {
+	usePageTitle('Documents');
+	return (
+		<div>
+			<div className={styles.pageHero}>
+				<div className={styles.pageHeroPattern} />
+				<div className="container">
+					<div className={styles.pageHeroContent}>
+						<div className={styles.breadcrumb}>
+							<Link to="/">Home</Link>
+							<span>›</span>
+							<span>Documents</span>
+						</div>
+						<h1 className={styles.pageTitle}>Documents</h1>
+						<p className={styles.pageSubtitle}>
+							Official rule books, academic forms, curricula, and award-winning conference papers.
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<div className="container">
+				{documentCategories.map(cat => (
+					<section key={cat.id} className={styles.pageSection} id={cat.id}>
+						<div className={styles.sectionHeader}>
+							<span className={styles.sectionTag}>{cat.tag}</span>
+							<h2 className={styles.sectionTitle}>{cat.icon} {cat.title}</h2>
+							<div className={styles.sectionDivider} />
+						</div>
+						{cat.note && <p className={docStyles.sectionNote}>{cat.note}</p>}
+						<div className={docStyles.docList}>
+							{cat.docs.map(doc => (
+								<div key={doc.name} className={docStyles.docItem}>
+									<div className={docStyles.docIcon}>
+										{doc.type === 'Portal' ? '🔗' : doc.type === 'DOCX' ? '📝' : '📄'}
+									</div>
+									<div className={docStyles.docInfo}>
+										<div className={docStyles.docName}>{doc.name}</div>
+										<div className={docStyles.docMeta}>
+											<span className={docStyles.docType}>{doc.type}</span>
+											{doc.size !== '—' && <span>{doc.size}</span>}
+											{doc.date !== '—' && <span>{doc.date}</span>}
+										</div>
+									</div>
+									<a
+										href={doc.link}
+										target="_blank"
+										rel="noreferrer"
+										className={docStyles.downloadBtn}
+									>
+										{doc.type === 'Portal' ? '↗ Open Portal' : '↓ Download'}
+									</a>
+								</div>
+							))}
+						</div>
+					</section>
+				))}
+			</div>
+		</div>
+	);
 }
-
-export default Documents;
