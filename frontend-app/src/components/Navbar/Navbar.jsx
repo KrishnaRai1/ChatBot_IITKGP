@@ -21,7 +21,7 @@ export default function Navbar({ toggleTheme, theme }) {
 		<header className={styles.navbar}>
 			<div className={styles.topBar}>
 				<div className={`container ${styles.topBarInner}`}>
-					<span>Academic Section, IIT Kharagpur</span>
+					<span>Academics, IIT Kharagpur</span>
 					<ul className={styles.topBarLinks}>
 						<li><a href="https://www.iitkgp.ac.in" target="_blank" rel="noreferrer">Main Institute Site</a></li>
 						<li><a href="mailto:acad@iitkgp.ac.in">acad@iitkgp.ac.in</a></li>
@@ -34,7 +34,7 @@ export default function Navbar({ toggleTheme, theme }) {
 					<NavLink to="/" className={styles.brand}>
 						<div className={styles.brandIcon}>A</div>
 						<div className={styles.brandText}>
-							<span className={styles.brandName}>Academic Section</span>
+							<span className={styles.brandName}>Academics</span>
 							<span className={styles.brandSub}>IIT Kharagpur</span>
 						</div>
 					</NavLink>

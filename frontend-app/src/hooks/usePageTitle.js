@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SITE_NAME = 'Academic Section, IIT Kharagpur';
+const SITE_NAME = 'Academics, IIT Kharagpur';
 
 export default function usePageTitle(pageTitle) {
 	useEffect(() => {
