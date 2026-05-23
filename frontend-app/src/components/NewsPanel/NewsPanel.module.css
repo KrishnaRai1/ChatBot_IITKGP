@@ -9,6 +9,18 @@
 	height: 100%;
 }
 
+@media (max-width: 1200px) {
+	.panel {
+		width: 80vw;
+	}
+}
+
+@media (max-width: 450px) {
+	.panel {
+		width: 90vw;
+	}
+}
+
 .panelHeader {
 	background: var(--primary-dark);
 	padding: 0.85rem 1.25rem;

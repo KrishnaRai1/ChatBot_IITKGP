@@ -1,5 +1,5 @@
 import usePageTitle from '../hooks/usePageTitle';
-import QuoteBar from '../components/QuoteBar/QuoteBar';
+import Hero from '../components/Hero/Hero';
 import SectionPreview from '../components/SectionPreview/SectionPreview';
 
 const sections = [
@@ -65,7 +65,7 @@ export default function Home() {
 	usePageTitle(null);
 	return (
 		<div>
-			<QuoteBar quoteIndex={0} />
+			<Hero />
 			{sections.map((section) => (
 				<SectionPreview key={section.title} {...section} />
 			))}
