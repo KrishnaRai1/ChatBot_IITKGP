@@ -6,7 +6,7 @@
   position: fixed;
   bottom: 2rem;
   right: 2rem;
-  z-index: 999;
+  z-index: 9999;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -14,14 +14,13 @@
 
 .chat-window {
   width: 600px;
-  height: 400px;
+  height: 95vh;
   background: #ffffff;
   color: #1f2937;
   border-radius: 12px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
   display: flex;
   flex-direction: column;
-  margin-bottom: 1rem;
   overflow: hidden;
   transition: opacity 0.3s, transform 0.3s, height 0.3s;
   transform-origin: bottom right;
@@ -29,7 +28,7 @@
 
 .chat-window.hidden {
   opacity: 0;
-  transform: scale(0.8);
+  transform: scale(0.9);
   pointer-events: none;
   height: 0px;
 }
@@ -168,6 +167,7 @@
   justify-content: center;
   cursor: pointer;
   box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+  margin-top: 1rem;
   transition: transform 0.2s;
 }
 
