@@ -10,7 +10,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from rag_bridge import ask, find_matching_collections, CHROMA_BASE
+from rag_bridge import ask, find_matching_collections
 
 app = FastAPI(
     title="Universal Adaptive RAG Core Engine",
@@ -62,12 +62,17 @@ UNIVERSAL_BLOCK_PATTERNS = [
     r"\bcode\b", r"\bprogramming\b", r"\bopenai\b", r"\bchatgpt\b", r"\bjoke\b"
 ]
 
+# Global counter for conversations (increments on every frontend refresh/load)
+SESSION_COUNTER = 0
+
 # ─────────────────────────────────────────────────────────────────────────────
 # SCHEMAS
-# ─────────────────────────────────────────────────────────────────────────────
+
+# ─── Schemas ──────────────────────────────────────────────────────────────────
 
 class DegreesResponse(BaseModel):
     degrees: List[str]
+    config_id: str
 
 class SourceItem(BaseModel):
     collection: str
@@ -86,8 +91,9 @@ class HistoryItem(BaseModel):
 
 class QueryRequest(BaseModel):
     degree: str = Field(..., example="UG")
-    question: str = Field(..., example="What are the specific requirements detailed?")
-    history: List[HistoryItem] = Field(default=[])
+    question: str = Field(..., example="What is the minimum attendance requirement?")
+    history: List[HistoryItem] = Field(default=[], description="Previous turns in the conversation")
+    config_id: str = Field(default="default", description="Conversation configuration ID")
 
 class QueryResponse(BaseModel):
     degree: str
@@ -163,7 +169,13 @@ def health():
 
 @app.get("/degrees", response_model=DegreesResponse, tags=["Config"])
 def get_degrees():
-    return {"degrees": VALID_DEGREES}
+    global SESSION_COUNTER
+    SESSION_COUNTER += 1
+    new_config_id = str(SESSION_COUNTER)
+    return {
+        "degrees": VALID_DEGREES,
+        "config_id": new_config_id
+    }
 
 @app.post("/query", response_model=QueryResponse, tags=["RAG Processing"])
 def query(body: QueryRequest):
@@ -179,15 +191,16 @@ def query(body: QueryRequest):
         if re.search(pattern, q_lower):
             raise HTTPException(status_code=403, detail="This assistant only answers factual queries directly supported by uploaded documentation context.")
 
-    history = sanitize_history(body.history[-4:])
+    sanitized_history = sanitize_history(body.history[-4:])
+    history = [{"role": item.role, "content": item.content} for item in sanitized_history]
     collections = find_matching_collections(body.degree)
-    
+
     if not collections:
         raise HTTPException(status_code=404, detail=f"No data source stores discovered matching category: '{body.degree}'")
 
     start_timer = time.perf_counter()
     try:
-        answer, sources = ask(body.degree, question, history)
+        answer, sources = ask(body.degree, question, history, body.config_id)
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Execution pipeline structural crash: {str(e)}")
 
@@ -203,7 +216,7 @@ def query(body: QueryRequest):
     elapsed_ms = round((time.perf_counter() - start_timer) * 1000, 2)
     return QueryResponse(
         degree=body.degree,
-        question=question,
+        question=body.question.strip(),
         answer=answer,
         sources=[SourceItem(**s) for s in deduplicated_sources],
         collections_found=len(collections),

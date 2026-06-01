@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import ChatMessage from './ChatMessage';
-import ChatInput from './ChatInput';
+import ChatMessage from '../ChatMessage';
+import ChatInput from '../ChatInput';
+import styles from './Chatbot.module.css';
 
 const API_BASE = 'http://127.0.0.1:8000';
 
@@ -17,6 +18,7 @@ function Chatbot() {
     },
   ]);
   const [isLoading, setIsLoading] = useState(false);
+  const [configId, setConfigId] = useState('default');
   const messagesEndRef = useRef(null);
 
   useEffect(() => {
@@ -24,6 +26,7 @@ function Chatbot() {
       .then(res => res.json())
       .then(data => {
         if (data.degrees) setDegrees(data.degrees);
+        if (data.config_id) setConfigId(data.config_id);
       })
       .catch(err => console.error('Failed to load degrees:', err));
   }, []);
@@ -52,6 +55,7 @@ function Chatbot() {
     setQuestion('');
     setIsLoading(true);
 
+    // Build history from non-pending messages only
     const history = updatedMessages
       .filter(msg => msg.role === 'user' || (msg.role === 'bot' && !msg.pending))
       .map(msg => ({ role: msg.role === 'user' ? 'user' : 'assistant', content: msg.content }));
@@ -62,7 +66,12 @@ function Chatbot() {
       const response = await fetch(`${API_BASE}/query`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ degree: selectedDegree, question: userText, history }),
+        body: JSON.stringify({
+          degree: selectedDegree,
+          question: userText,
+          history,
+          config_id: configId,
+        }),
       });
 
       if (!response.ok) {
@@ -97,28 +106,23 @@ function Chatbot() {
   };
 
   return (
-    <div className="chatbot-widget">
-      <div className={`chat-window ${isOpen ? 'open' : 'closed'}`} aria-hidden={!isOpen}>
-        <div className="chat-header">
+    <div className={styles['chatbot-widget']}>
+      <div className={`${styles['chat-window']} ${isOpen ? '' : styles.hidden}`}>
+        <div className={styles['chat-header']}>
           <div>
             <h4>IIT KGP Regulations Assistant</h4>
-            <p>Answering questions with clean cited policy sources.</p>
+            <p>Select a degree and ask a question to get answers with sources.</p>
           </div>
-          <button onClick={toggleChat} className="close-chat" aria-label="Close chat">
+          <button onClick={toggleChat} className={styles['close-chat']} aria-label="Close chat">
             ×
           </button>
         </div>
 
-        <div className="chat-messages">
-          {messages.map((message, index) => (
-            <ChatMessage key={`${message.role}-${index}-${message.createdAt || index}`} message={message} />
+        <div className={styles['chat-messages']}>
+          {messages.map((msg, idx) => (
+            <ChatMessage key={`${msg.role}-${idx}-${msg.createdAt || idx}`} message={msg} />
           ))}
-          {isLoading && (
-            <div className="loading-state">
-              <span className="loading-pulse" aria-hidden="true" />
-              Generating answer from the knowledge base...
-            </div>
-          )}
+          {isLoading && <div className={styles['loading-indicator']}>Thinking...</div>}
           <div ref={messagesEndRef} />
         </div>
 
@@ -133,7 +137,7 @@ function Chatbot() {
         />
       </div>
 
-      <button onClick={toggleChat} className="chat-toggle" aria-label="Open chat">
+      <button onClick={toggleChat} className={styles['chat-toggle']} aria-label="Open chat">
         <svg fill="currentColor" viewBox="0 0 20 20" width="24" height="24">
           <path d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" />
         </svg>

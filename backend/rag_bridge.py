@@ -5,7 +5,8 @@ import hashlib
 import random
 import numpy as np
 import torch
-from datetime import datetime
+from datetime import datetime, timezone
+from pymongo import MongoClient
 from pathlib import Path
 from typing import TypedDict, List, Dict, Optional
 from concurrent.futures import ThreadPoolExecutor
@@ -22,10 +23,21 @@ import math
 # ─────────────────────────────────────────────────────────────────────────────
 # INITIALIZATION & CONFIGURATION
 # ─────────────────────────────────────────────────────────────────────────────
-load_dotenv(dotenv_path=Path(__file__).parent.parent / ".env")
+load_dotenv()
 
 CHROMA_BASE = "../embeddings/embeddings_output/chroma_db"
 MODEL_NAME = "BAAI/bge-m3"
+
+CATEGORY_KEYWORDS = {
+    "UG"     : ["ug", "undergraduate", "btech", "bsc", "ba_", "bcom"],
+    "PG"     : ["pg", "postgraduate", "msc", "ma_", "mcom"],
+    "PhD"    : ["phd", "doctoral", "doctorate", "research_scholar"],
+    "M.Tech" : ["mtech", "m_tech"],
+    "MBA"    : ["mba"],
+    "MCP"    : ["mcp"],
+    "MDM"    : ["mdm"],
+    "Other"  : [],
+}
 
 MAX_HISTORY = 3
 MAX_CONTEXT_CHARS = 4000
@@ -67,13 +79,13 @@ print("[STARTUP] Initializing Core Infrastructure Components...")
 _embeddings = BGEEmbeddings()
 
 gemini_client = genai.Client(
-    api_key="AIzaSyAE4kcHeohFgNB4jHRhtPOkzgPWrMs4E4k"
+    api_key=os.getenv("GENAI_API_KEY")
 )
 
 
 groq_client = OpenAI(
-    api_key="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",
-    base_url="https://api.groq.com/openai/v1"
+    api_key=os.getenv("GROQ_API_KEY"),
+    base_url=os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
 )
 
 SYSTEM_PROMPT = """You are an advanced official document intelligence assistant for IIT KGP.
@@ -105,14 +117,29 @@ def parse_collection_date(folder_name: str) -> datetime:
 
 def find_matching_collections(category: str) -> List[Dict]:
     base = Path(CHROMA_BASE)
-    if not base.exists(): return []
+    if not base.exists():
+        return []
+
     matched = []
     cat_lower = category.lower().strip()
+    keywords = CATEGORY_KEYWORDS.get(category, [])
+
     for folder in base.iterdir():
-        if folder.is_dir() and (cat_lower == "other" or cat_lower in folder.name.lower() or "regulation" in folder.name.lower()):
+        if not folder.is_dir():
+            continue
+
+        folder_lower = folder.name.lower()
+        if (
+            category == "Other"
+            or any(kw in folder_lower for kw in keywords)
+            or cat_lower in folder_lower
+            or "regulation" in folder_lower
+        ):
             matched.append({"path": str(folder), "name": folder.name, "date": parse_collection_date(folder.name)})
+
     matched.sort(key=lambda x: x["date"], reverse=True)
-    for i, m in enumerate(matched): m["weight"] = max(1.0 - i * 0.15, 0.4)
+    for i, m in enumerate(matched):
+        m["weight"] = max(1.0 - i * 0.15, 0.4)
     return matched
 
 MAX_COLLECTIONS_TO_QUERY = 3
@@ -220,6 +247,47 @@ Output:"""
     if not transformed_query or transformed_query.lower() == question.lower(): return question
     print(f"  ├── Context Evaluated:\n{history_feed.strip()}\n  └── Standalone Search Phrase: '{transformed_query}'")
     return transformed_query
+
+
+# ─── MongoDB Setup ─────────────────────────────
+
+def get_mongo_collection():
+    uri = os.getenv("MONGODB_URI")
+    db_name = os.getenv("MONGODB_DB_NAME")
+    coll_name = os.getenv("MONGODB_COLLECTION_NAME")
+    
+    if not all([uri, db_name, coll_name]):
+        print("[warning] MongoDB environment variables not fully set. Storage disabled.")
+        return None
+    
+    try:
+        client = MongoClient(uri)
+        db = client[db_name]
+        return db[coll_name]
+    except Exception as e:
+        print(f"[error] Failed to connect to MongoDB: {e}")
+        return None
+
+
+mongo_collection = get_mongo_collection()
+
+def store_conversation(config_id: str, category: str, question: str, answer: str):
+    if mongo_collection is None:
+        return
+    
+    document = {
+        "config_id": config_id,
+        "category": category,
+        "question": question,
+        "answer": answer,
+        "timestamp": datetime.now(timezone.utc).isoformat()
+    }
+    
+    try:
+        mongo_collection.insert_one(document)
+        print(f"[info] Stored conversation in MongoDB for config_id: {config_id}")
+    except Exception as e:
+        print(f"[error] Failed to store conversation in MongoDB: {e}")
 
 def _query_single_collection(col: Dict, question: str, k: int) -> List[Dict]:
     try:
@@ -351,7 +419,13 @@ _workflow.add_edge("generate", END)
 rag_pipeline = _workflow.compile()
 print("[STARTUP] LangGraph Engine compilation complete and globally locked.\n")
 
-def ask(category: str, question: str, history: List[Dict] = []):
+def ask(category: str, question: str, history: List[Dict] = [], config_id: str = "default") -> tuple[str, List[Dict]]:
     cleaned_history = [{"role": m.get("role", "") if isinstance(m, dict) else getattr(m, "role", ""), "content": m.get("content", "") if isinstance(m, dict) else getattr(m, "content", "")} for m in history if (m.get("role", "") if isinstance(m, dict) else getattr(m, "role", "")) and (m.get("content", "") if isinstance(m, dict) else getattr(m, "content", ""))]
     output = rag_pipeline.invoke({"category": category, "question": question, "original_question": question, "rewritten_query": "", "history": cleaned_history, "collections": [], "results": [], "answer": ""})
-    return output["answer"], output["results"]
+    answer = output["answer"]
+    # Persist conversation for analytics/audit if MongoDB configured
+    try:
+        store_conversation(config_id, category, question, answer)
+    except Exception as e:
+        print(f"[warning] Failed to store conversation: {e}")
+    return answer, output["results"]

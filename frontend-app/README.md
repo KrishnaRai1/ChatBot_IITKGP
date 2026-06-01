@@ -1,4 +1,4 @@
-# IIT Kharagpur Academic Section Chatbot Frontend
+# IIT Kharagpur Academics Chatbot Frontend
 
 This is a **React** application scaffolded with [Vite](https://vitejs.dev/), replacing the previous plain HTML structure with a scalable component-based architecture. It provides a stunning landing page inspired by the Academic Section of IIT Kharagpur, complete with an integrated full-stack RAG Chatbot Popup in the bottom right corner.
 
