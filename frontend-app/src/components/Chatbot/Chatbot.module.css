@@ -4,7 +4,7 @@
   position: fixed;
   bottom: 2rem;
   right: 2rem;
-  z-index: 999;
+  z-index: 9999;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -21,9 +21,8 @@
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
   display: flex;
   flex-direction: column;
-  margin-bottom: 1rem;
   overflow: hidden;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease, height 0.3s;
   transform-origin: bottom right;
 }
 
@@ -35,8 +34,9 @@
 
 .chat-window.hidden {
   opacity: 0;
-  transform: scale(0.8);
+  transform: scale(0.9);
   pointer-events: none;
+  height: 0px;
 }
 
 .chat-header {
@@ -155,6 +155,7 @@
   padding: 0;
   font-size: 1.5rem;
   flex-shrink: 0;
+  margin-top: 1rem;
 }
 
 .chat-toggle:hover {
