@@ -11,7 +11,7 @@ const documentCategories = [
 		icon: '📘',
 		note: 'These are the primary rule books for academic processes at IIT Kharagpur.',
 		docs: [
-			{ name: 'UG Rules and Regulations (up to Admission Batch 2023)', type: 'PDF', size: '1.2 MB', date: 'Aug 2024', link: 'https://www.iitkgp.ac.in/navpage/academics' },
+			{ name: 'UG Rules and Regulations (up to Admission Batch 2023)', type: 'PDF', size: '1.2 MB', date: 'Aug 2024', link: 'https://erp.iitkgp.ac.in/regulation_UG_corrected.pdf' },
 			{ name: 'PG Rules and Regulations (2024)', type: 'PDF', size: '980 KB', date: 'Aug 2024', link: 'https://www.iitkgp.ac.in/navpage/academics' },
 			{ name: 'PhD Regulations (2023)', type: 'PDF', size: '1.5 MB', date: 'Jan 2023', link: 'https://www.iitkgp.ac.in/navpage/academics' },
 			{ name: 'UG Curricula', type: 'PDF', size: '3.2 MB', date: 'Jul 2024', link: 'https://www.iitkgp.ac.in/navpage/academics' },

@@ -165,6 +165,12 @@ export default function Information() {
 						<li><strong>Degree Verification:</strong> Third-party verification available through the online portal linked on the Students page.</li>
 						<li><strong>Duplicate Certificate:</strong> Available upon application with affidavit and prescribed fee.</li>
 					</ul>
+					<p>
+							Access the portal via the{' '}
+							<a href="https://erp.iitkgp.ac.in/DupCertReqPortal/auth/welcome.htm" target="_blank" rel="noreferrer">
+								Degree Verification / Transcripts / Certificates link on the Students page
+							</a>.
+						</p>
 				</AccordionSection>
 
 				<AccordionSection 
