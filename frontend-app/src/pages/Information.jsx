@@ -81,9 +81,10 @@ export default function Information() {
 						maintained centrally and periodically updated for new admission batches.
 					</p>
 					<p>
-						The <a href="https://www.iitkgp.ac.in/navpage/academics" target="_blank" rel="noreferrer">Academics page</a> links
-						to "Academic Rules and Regulations," including UG Rules and Regulations (for admission
-						batches up to 2023) and related documents. These cover:
+						The institute publishes comprehensive Academic Rules and Regulations for undergraduate,
+						postgraduate, dual-degree, and doctoral programmes. These documents govern academic
+						progression and provide the framework for teaching, evaluation, and graduation. Key areas
+						covered include:
 					</p>
 					<ul>
 						<li>Programme structure and credit distribution</li>
@@ -132,9 +133,8 @@ export default function Information() {
 					<p>
 						Internship opportunities span institute-structured requirements embedded in UG/PG curricula,
 						department/faculty-facilitated internships, and external programs. Many industry interactions
-						and internship/recruitment processes are coordinated through the Career Development Centre,
-						linked from the{' '}
-						<a href="https://www.iitkgp.ac.in/navpage/student" target="_blank" rel="noreferrer">Students page</a>.
+						and internship/recruitment processes are coordinated through coordinated through the{' '}
+						<a href="https://cdc.iitkgp.ac.in" target="_blank" rel="noopener noreferrer">Career Development Centre</a>.
 					</p>
 					<ul>
 						<li>Internships during vacation periods are generally permitted without formal approval.</li>
@@ -160,17 +160,11 @@ export default function Information() {
 						<li><strong>Provisional Certificate:</strong> Issued upon completion of all academic requirements. Available from the Academic Section.</li>
 						<li><strong>Original Degree Certificate:</strong> Awarded at the annual convocation ceremony.</li>
 						<li><strong>Transcripts:</strong> Requestable via the{' '}
-							<a href="https://www.iitkgp.ac.in/navpage/student" target="_blank" rel="noreferrer">ERP student portal</a> with applicable processing fees.
+							<a href="https://erp.iitkgp.ac.in/" target="_blank" rel="noreferrer">ERP student portal</a> with applicable processing fees.
 						</li>
 						<li><strong>Degree Verification:</strong> Third-party verification available through the online portal linked on the Students page.</li>
 						<li><strong>Duplicate Certificate:</strong> Available upon application with affidavit and prescribed fee.</li>
 					</ul>
-					<p>
-						Access the portal via the{' '}
-						<a href="https://www.iitkgp.ac.in/navpage/student" target="_blank" rel="noreferrer">
-							Degree Verification / Transcripts / Certificates link on the Students page
-						</a>.
-					</p>
 				</AccordionSection>
 
 				<AccordionSection 
@@ -187,7 +181,7 @@ export default function Information() {
 					</p>
 					<ul>
 						<li>Submit NOC requests via{' '}
-							<a href="https://www.iitkgp.ac.in/navpage/student" target="_blank" rel="noreferrer">ERP</a> or
+							<a href="https://erp.iitkgp.ac.in/" target="_blank" rel="noreferrer">ERP</a> or
 							the prescribed form at least <strong>2 weeks in advance</strong>.
 						</li>
 						<li>Research scholars must obtain supervisor endorsement before applying.</li>
@@ -200,7 +194,7 @@ export default function Information() {
 				<AccordionSection 
 					id="academic-calendar"
 					tag="Dates & Schedule"
-					title="cademic Calendar and Key Dates"
+					title="Academic Calendar and Key Dates"
 					summary="Registration dates, examinations, vacations, grade submission deadlines, and convocation."
 				>
 					<p>
@@ -215,7 +209,7 @@ export default function Information() {
 					</ul>
 					<p>
 						View the current Academic Calendar on the{' '}
-						<a href="https://www.iitkgp.ac.in/academic-calendarug" target="_blank" rel="noreferrer">
+						<a href="https://www.iitkgp.ac.in/academic-calendar-ug" target="_blank" rel="noreferrer">
 							Institute Academic Calendar page
 						</a>.
 					</p>
