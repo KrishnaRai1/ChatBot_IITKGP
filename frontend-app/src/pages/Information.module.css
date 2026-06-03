@@ -1,0 +1,29 @@
+.accordionHeader {
+	width: 100%;
+	background: none;
+	border: none;
+	padding: 0;
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	text-align: left;
+	cursor: pointer;
+}
+
+.accordionSummary {
+	margin-top: 0.5rem;
+	color: var(--text-secondary);
+	font-size: 0.95rem;
+	line-height: 1.6;
+}
+
+.accordionIcon {
+	font-size: 1.5rem;
+	transition: transform 0.25s ease;
+	flex-shrink: 0;
+    color: var(--text-primary);
+}
+
+.accordionOpen {
+	transform: rotate(180deg);
+}
