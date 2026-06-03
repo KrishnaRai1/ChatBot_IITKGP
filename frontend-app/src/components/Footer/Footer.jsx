@@ -10,13 +10,13 @@ export default function Footer() {
 						<div className={styles.brandRow}>
 							<div className={styles.brandIcon}>A</div>
 							<div>
-								<div className={styles.brandName}>Academic Section</div>
+								<div className={styles.brandName}>Academics</div>
 								<div className={styles.brandSub}>IIT Kharagpur</div>
 							</div>
 						</div>
 						<p className={styles.footerDesc}>
-							The Academic Section manages all academic affairs of IIT Kharagpur,
-							supporting students, faculty, and administration in their academic journey.
+							Academics at IIT Kharagpur encompass teaching, learning, 
+							research, and academic processes that support students, faculty, and the institute.
 						</p>
 						<div className={styles.footerContact}>
 							<span>📍 IIT Kharagpur, West Bengal — 721302</span>
@@ -61,7 +61,7 @@ export default function Footer() {
 				</div>
 
 				<div className={styles.footerBottom}>
-					<span>© {new Date().getFullYear()} Academic Section, IIT Kharagpur. All rights reserved.</span>
+					<span>© {new Date().getFullYear()} Academics, IIT Kharagpur. All rights reserved.</span>
 					<ul className={styles.footerBottomLinks}>
 						<li><a href="#">Privacy Policy</a></li>
 						<li><a href="#">Terms of Use</a></li>
