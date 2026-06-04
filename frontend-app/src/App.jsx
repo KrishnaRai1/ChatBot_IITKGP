@@ -12,6 +12,7 @@ import FAQ from './pages/FAQ';
 import Contact from './pages/Contact';
 import Chatbot from './components/Chatbot/Chatbot';
 import Footer from './components/Footer/Footer';
+import ScrollToTop from './components/ScrollToTop/ScrollToTop';
 
 function App() {
   const [theme, setTheme] = useState('dark');
@@ -27,6 +28,7 @@ function App() {
 
   return (
     <Router>
+      <ScrollToTop />
       <div className="page-layout">
         <Navbar toggleTheme={toggleTheme} theme={theme} />
         <Routes>
