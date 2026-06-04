@@ -69,6 +69,47 @@ export default function Information() {
 			</div>
 
 			<div className="container">
+				<AccordionSection
+					id="admission-manuals"
+					tag="Admissions"
+					title="Admission Procedures and Student Onboarding"
+					summary="Reporting, document verification, registration, fee payment, hostel allocation, and institute joining procedures."
+				>
+					<p>
+						The Admission Manuals are official guides for students who have been offered admission to
+						IIT Kharagpur. They explain the steps that must be completed before a student can officially
+						join the institute and begin their studies.
+					</p>
+
+					<p>
+						Separate manuals are provided for Undergraduate (UG), Postgraduate (PG), Research Scholar (RS),
+						and Preparatory programme students. Each manual contains detailed instructions specific to that
+						programme, helping students complete all required admission formalities smoothly. These include:
+					</p>
+
+					<ul>
+						<li>Important admission and reporting dates</li>
+						<li>Documents required for verification</li>
+						<li>Fee payment instructions</li>
+						<li>ERP registration and account setup</li>
+						<li>Hostel allocation and accommodation details</li>
+						<li>Medical examination requirements</li>
+						<li>Academic registration procedures</li>
+						<li>Information for sponsored and international students</li>
+						<li>Campus facilities and student support services</li>
+						<li>Important contacts for admission-related help</li>
+					</ul>
+
+					<p>
+						Newly admitted students should read the manual for their programme carefully and complete all
+						required steps within the specified deadlines to avoid delays in registration.
+					</p>
+
+					<p>
+						The latest admission manuals can be found on the <a href={`documents#adm-manuals`}>Documents</a> page.
+					</p>
+				</AccordionSection>
+
 				<AccordionSection 
 					id="academic-rules"
 					tag="Regulations"
@@ -95,7 +136,7 @@ export default function Information() {
 						<li>Graduation requirements for each programme type</li>
 					</ul>
 					<p>
-						For the complete rule books, visit the <Link to="/documents">Documents</Link> page.
+						For the complete rule books, visit the <a href={`documents#rule-books`}>Documents</a> page.
 					</p>
 				</AccordionSection>
 
@@ -188,7 +229,7 @@ export default function Information() {
 						<li>NOCs for external examinations (UPSC, State PSC, etc.) require prior intimation to the faculty advisor.</li>
 						<li>NOC for passport/visa is typically issued within 3 working days.</li>
 					</ul>
-					<p>Download the NOC request form from the <Link to="/documents">Documents</Link> page.</p>
+					<p>Download the NOC request form from the <a href={`documents#forms`}>Documents</a> page.</p>
 				</AccordionSection>
 
 				<AccordionSection 

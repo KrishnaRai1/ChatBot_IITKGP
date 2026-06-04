@@ -5,6 +5,19 @@ import docStyles from './Documents.module.css';
 
 const documentCategories = [
 	{
+		id: 'adm-manuals',
+		tag: 'Admission',
+		title: 'Admission Manuals',
+		icon: '📘',
+		note: 'These are the primary manuals for admission at IIT Kharagpur.',
+		docs: [
+			{ name: 'UG Admission Manual', type: 'PDF', size: '4.5 MB', date: 'Latest', link: 'https://erp.iitkgp.ac.in/UGAdmManual.pdf' },
+			{ name: 'PG Admission Manual', type: 'PDF', size: '3.7 MB', date: 'Latest', link: 'https://erp.iitkgp.ac.in/PGAdmManual.pdf' },
+			{ name: 'RS Admission Manual', type: 'PDF', size: '2.0 MB', date: 'Latest', link: 'https://erp.iitkgp.ac.in/RSAdmManual.pdf' },
+			{ name: 'Preparatory Programme Admission Manual', type: 'PDF', size: '1.6 MB', date: 'Latest', link: 'https://erp.iitkgp.ac.in/Manual_Prep.pdf' }
+		],
+	},
+	{
 		id: 'rule-books',
 		tag: 'Regulations',
 		title: 'Rule Books and Regulations',
@@ -31,7 +44,7 @@ const documentCategories = [
 			{ name: 'Transcript Request (via ERP)', type: 'Portal', size: '—', date: '—', link: 'https://erp.iitkgp.ac.in/' },
 			{ name: 'Degree Verification (via ERP)', type: 'Portal', size: '—', date: '—', link: 'https://erp.iitkgp.ac.in/' },
 			{ name: 'Internship Approval Form', type: 'DOCX', size: '55 KB', date: 'Aug 2024', link: 'https://www.iitkgp.ac.in/navpage/student' },
-			{ name: 'PMRF Application Form', type: 'PDF', size: '220 KB', date: 'Jul 2024', link: 'https://www.iitkgp.ac.in/navpage/academics' },
+			{ name: 'PMRF Application', type: 'Portal', size: '—', date: '—', link: 'https://pmrf.in' },
 			{ name: 'Early Exit Application', type: 'PDF', size: '95 KB', date: 'Jan 2024', link: 'https://www.iitkgp.ac.in/navpage/academics' },
 		],
 	},
