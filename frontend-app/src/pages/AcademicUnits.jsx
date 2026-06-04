@@ -9,20 +9,20 @@ const faculties = [
 		title: 'Faculty of Engineering and Architecture (FoE&A)',
 		desc: 'Covers core engineering and architecture disciplines. Runs major BTech, MTech, dual-degree, and PhD programs. Includes specialised centres such as Steel Technology Centre, Subir Chowdhury School of Quality and Reliability, Rubber Technology, and Infrastructure Design and Management.',
 		units: [
-			'Aerospace Engineering',
-			'Agricultural and Food Engineering',
-			'Architecture and Regional Planning',
-			'Artificial Intelligence',
-			'Chemical Engineering',
-			'Civil Engineering',
-			'Computer Science and Engineering',
-			'Electrical Engineering',
-			'Electronics and Electrical Communication Engineering',
-			'Mechanical Engineering',
-			'Metallurgical and Materials Engineering',
-			'Mining Engineering',
-			'Ocean Engineering and Naval Architecture',
-			'Industrial and Systems Engineering',
+			{ name: 'Aerospace Engineering', code: 'AE' },
+			{ name: 'Agricultural and Food Engineering', code: 'AG' },
+			{ name: 'Architecture and Regional Planning', code: 'AR' },
+			{ name: 'Artificial Intelligence', code: 'AI' },
+			{ name: 'Chemical Engineering', code: 'CH' },
+			{ name: 'Civil Engineering', code: 'CE' },
+			{ name: 'Computer Science and Engineering', code: 'CS' },
+			{ name: 'Electrical Engineering', code: 'EE' },
+			{ name: 'Electronics and Electrical Communication Engineering', code: 'EC' },
+			{ name: 'Mechanical Engineering', code: 'ME' },
+			{ name: 'Metallurgical and Materials Engineering', code: 'MT' },
+			{ name: 'Mining Engineering', code: 'MI' },
+			{ name: 'Ocean Engineering and Naval Architecture', code: 'NA' },
+			{ name: 'Industrial and Systems Engineering', code: 'IM' },
 		],
 	},
 	{
@@ -31,11 +31,11 @@ const faculties = [
 		title: 'Faculty of Sciences (FoS)',
 		desc: 'Includes Chemistry, Mathematics, Physics, Geology and Geophysics, and interdisciplinary centres like the Centre for Ocean, River, Atmosphere and Land Sciences (CORAL). Offers BSc, integrated, MSc, and PhD programs and supports science teaching across all engineering degrees.',
 		units: [
-			'Chemistry',
-			'Mathematics',
-			'Physics',
-			'Geology and Geophysics',
-			'Centre for Ocean, River, Atmosphere and Land Sciences (CORAL)',
+			{ name: 'Chemistry', code: 'CY' },
+			{ name: 'Mathematics', code: 'MA' },
+			{ name: 'Physics', code: 'PH' },
+			{ name: 'Geology and Geophysics', code: 'GG' },
+			{ name: 'Centre for Ocean, River, Atmosphere and Land Sciences (CORAL)', code: 'CL' },
 		],
 	},
 	{
@@ -44,10 +44,10 @@ const faculties = [
 		title: 'Faculty of Biosciences and Biotechnology',
 		desc: 'Offers biosciences, biotechnology, medical technology, and bioenergy-related programs at PG and PhD levels. Participates in interdisciplinary health and life-science projects.',
 		units: [
-			'Department of Bioscience and Biotechnology',
-			'Centre of Excellence in Affordable Healthcare',
-			'P.K. Sinha Centre for Bioenergy and Renewables',
-			'School of Medical Science and Technology',
+			{ name: 'Department of Bioscience and Biotechnology', code: 'BT' },
+			{ name: 'Centre of Excellence in Affordable Healthcare', code: 'FH' },
+			{ name: 'P.K. Sinha Centre for Bioenergy and Renewables', code: 'BE' },
+			{ name: 'School of Medical Science and Technology', code: 'MM' },
 		],
 	},
 	{
@@ -56,41 +56,26 @@ const faculties = [
 		title: 'Faculty of Interdisciplinary Studies',
 		desc: 'Hosts interdisciplinary centres and schools spanning arts, policy, sustainability, technology, and social sciences. Also includes the Rajiv Gandhi School of Intellectual Property Law and Vinod Gupta School of Management.',
 		units: [
-			'Academy of Classical and Folk Arts',
-			'Advanced Technology Development Centre',
-			'Centre for Computational and Data Sciences',
-			'Rural Development and Innovative Sustainable Technology',
-			'Centre for Sustainable and Community Development',
-			'Indian Knowledge Systems',
-			'Centre for Sustainable Development',
-			'Petroleum Engineering',
-			'Centre for Education',
-			'Energy Science and Engineering',
-			'Environmental Science and Engineering',
-			'Humanities and Social Sciences',
-			'Materials Science Centre',
-			'Nano Science and Technology',
-			'Schools for Leadership and Entrepreneurship',
-			'Happiness Science',
-			'Water Resources',
-			'Rajiv Gandhi School of Intellectual Property Law',
-			'Vinod Gupta School of Management',
-		],
-	},
-	{
-		id: 'research-centres',
-		tag: 'Research & Innovation',
-		title: 'Research and Innovation Centres (under Dean R&D)',
-		desc: 'These units primarily support sponsored research, advanced facilities, and collaborative projects. They are closely connected to academic programs but focus on research output rather than standard degree administration.',
-		units: [
-			'Centre for Railway Research',
-			'Centre of Excellence in Advanced Manufacturing Technology',
-			'Centre for Advanced Transportation',
-			'DRDO Industry Academia Centre of Excellence',
-			'Kalpana Chawla Space Technology Cell',
-			'M. N. Faruqi Centre for Innovation',
-			'Manekshaw Center for National Security Studies and Research',
-			'Dr B C Roy Multi Speciality Medical Research Centre',
+			{ name: 'Academy of Classical and Folk Arts', code: 'AF' },
+			{ name: 'Centre for Interdisciplinary and Convergent Technologies', code: 'AT' },
+			{ name: 'Centre for Computational and Data Sciences', code: 'CD' },
+			{ name: 'Centre for Rural Development and Innovative Sustainable Technology', code: 'RD' },
+			{ name: 'Centre for Sustainable and Community Development', code: 'DC' },
+			{ name: 'Centre of Excellence for Indian Knowledge Systems', code: 'KS' },
+			{ name: 'Centre for Sustainable Development', code: 'DS' },
+			{ name: 'Deysarkar Centre of Excellence in Petroleum Engineering', code: 'DE' },
+			{ name: 'Education', code: 'SD' },
+			{ name: 'Energy Science and Engineering', code: 'ES' },
+			{ name: 'Environmental Science and Engineering', code: 'EF' },
+			{ name: 'Humanities and Social Sciences', code: 'HS' },
+			{ name: 'Materials Science Centre', code: 'MS' },
+			{ name: 'Nano Science and Technology', code: 'NT' },
+			{ name: 'Partha Ghosh School of Leadership', code: 'AP' },
+			{ name: 'Rajendra Mishra School of Engg Entrepreneurship', code: 'RJ' },
+			{ name: 'Rekhi Centre of Excellence for the Science of Happiness', code: 'RX' },
+			{ name: 'School of Water Resources', code: 'WM' },
+			{ name: 'Rajiv Gandhi School of Intellectual Property Law', code: 'IP' },
+			{ name: 'Vinod Gupta School of Management', code: 'BM' },
 		],
 	},
 ];
@@ -128,9 +113,18 @@ export default function AcademicUnits() {
 						<p>
 							Academic Units at IIT Kharagpur are grouped into four faculties and a set of Research and Innovation Centres under the Dean of Research & Development. Each unit offers specific academic programs, hosts faculty, and maintains laboratories and research groups.
 						</p>
-						<p>
-							The faculties are: the Faculty of Engineering and Architecture, the Faculty of Sciences, the Faculty of Biosciences and Biotechnology, and the Faculty of Interdisciplinary Studies. These units design curricula, conduct teaching, and coordinate with the central Academic Section on all academic matters.
-						</p>
+						<div className={styles.facultyNav}>
+							{faculties.map(faculty => (
+								<a
+									key={faculty.id}
+									href={`#${faculty.id}`}
+									className={styles.facultyNavItem}
+								>
+									<h2 className={styles.facultyNavTitle}>{faculty.title}</h2>
+									<span className={styles.facultyNavIcon}>⊕</span>
+								</a>
+							))}
+						</div>
 					</div>
 				</section>
 
@@ -146,9 +140,15 @@ export default function AcademicUnits() {
 						</div>
 						<div className={styles.cardGrid} style={{ marginTop: '1.5rem' }}>
 							{faculty.units.map(unit => (
-								<div key={unit} className={styles.card}>
-									<div className={styles.cardTitle}>{unit}</div>
-								</div>
+								<a
+									key={unit.name}
+									href={`https://www.iitkgp.ac.in/department/${unit.code}`}
+									target="_blank"
+									rel="noopener noreferrer"
+									className={styles.card}
+								>
+									<div className={styles.cardTitle}>{unit.name}</div>
+								</a>
 							))}
 						</div>
 					</section>

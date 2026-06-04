@@ -71,6 +71,7 @@
 .pageSection {
 	padding: 3.5rem 0;
 	border-bottom: 1px solid var(--border-light);
+	scroll-margin-top: 100px;
 }
 
 .pageSection:last-child {
@@ -230,4 +231,43 @@
 	.infoTable td {
 		padding: 0.65rem 0.85rem;
 	}
+}
+
+/* Nav tree */
+.facultyNav {
+	margin: 1rem 2rem;
+	color: var(--text-primary);
+}
+
+.facultyNavItem {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 1.5rem 0;
+	border-bottom: 1px solid var(--border-color);
+	text-decoration: none;
+
+	transition: padding-left 0.2s ease;
+}
+
+.facultyNavItem h2 {
+	color: var(--text-primary);
+}
+.facultyNavItem:hover {
+	padding-left: 0.5rem;
+}
+.facultyNavItem:hover h2,
+.facultyNavItem:hover .facultyNavIcon {
+	color: var(--secondary);
+}
+
+.facultyNavItem span:first-child {
+	font-size: 1.5rem;
+	font-weight: 600;
+}
+
+.facultyNavIcon {
+	font-size: 2rem;
+	line-height: 1;
+	color: var(--text-primary);
 }

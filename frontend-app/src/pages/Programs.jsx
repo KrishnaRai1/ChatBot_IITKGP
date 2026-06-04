@@ -15,7 +15,7 @@ const programs = [
 			'B.Sc and integrated M.Sc programmes in Sciences',
 			'Admission via JEE Advanced',
 		],
-		link: 'https://www.iitkgp.ac.in/navpage/academics',
+		link: 'https://erp.iitkgp.ac.in/ERPWebServices/curricula/specialisationList_new_currver2.jsp?stuType=UG',
 	},
 	{
 		id: 'postgraduate',
@@ -29,7 +29,7 @@ const programs = [
 			'LLM and LLB-related programmes (Rajiv Gandhi School of Intellectual Property Law)',
 			'M.Des and M.Arch programmes',
 		],
-		link: 'https://www.iitkgp.ac.in/navpage/academics',
+		link: 'https://erp.iitkgp.ac.in/ERPWebServices/curricula/specialisationList_new_curr.jsp?stuType=PG',
 	},
 	{
 		id: 'research',
@@ -43,7 +43,7 @@ const programs = [
 			'PMRF, institute fellowships, and project assistantships available',
 			'Collaborative and sponsored research through Dean R&D centres',
 		],
-		link: 'https://www.iitkgp.ac.in/navpage/academics',
+		link: '',
 	},
 	{
 		id: 'postdoc',
@@ -57,7 +57,7 @@ const programs = [
 			'Coordinated through research and academic offices',
 			'Duration typically 1–3 years',
 		],
-		link: 'https://www.iitkgp.ac.in/navpage/academics',
+		link: '',
 	},
 	{
 		id: 'international',
@@ -71,7 +71,7 @@ const programs = [
 			'ICCR and SAARC scholarship pathways',
 			'Coordinated through the Office of International Relations',
 		],
-		link: 'https://www.iitkgp.ac.in/navpage/academics',
+		link: '',
 	},
 	{
 		id: 'industry-specific',
@@ -85,7 +85,7 @@ const programs = [
 			'Collaborative research with industry partners',
 			'Detailed through individual department and centre pages',
 		],
-		link: 'https://www.iitkgp.ac.in/navpage/academics',
+		link: '',
 	},
 ];
 
@@ -123,11 +123,13 @@ export default function Programs() {
 							<ul>
 								{prog.bullets.map(b => <li key={b}>{b}</li>)}
 							</ul>
-							<p style={{ marginTop: '1rem' }}>
-								<a href={prog.link} target="_blank" rel="noreferrer">
-									View full curriculum details on the Institute Academics page →
-								</a>
-							</p>
+							{!(prog.link === '') && (
+								<p style={{ marginTop: '1rem' }}>
+									<a href={prog.link} target="_blank" rel="noreferrer">
+										View full curriculum details on the Institute ERP page →
+									</a>
+								</p>
+							)}
 						</div>
 					</section>
 				))}
