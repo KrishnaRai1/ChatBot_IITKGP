@@ -1,3 +1,4 @@
+import logging
 import os
 import re
 import time
@@ -10,7 +11,10 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from rag_bridge import ask, find_matching_collections
+from rag_bridge import ask, find_matching_collections, LLMServiceError
+
+logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO)
 
 app = FastAPI(
     title="Universal Adaptive RAG Core Engine",
@@ -201,8 +205,12 @@ def query(body: QueryRequest):
     start_timer = time.perf_counter()
     try:
         answer, sources = ask(body.degree, question, history, body.config_id)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Execution pipeline structural crash: {str(e)}")
+    except LLMServiceError as exc:
+        logger.exception("PIPELINE FAILURE")
+        raise HTTPException(status_code=503, detail="Servers are currently busy. Please try again after some time.")
+    except Exception as exc:
+        logger.exception("PIPELINE FAILURE")
+        raise HTTPException(status_code=500, detail="Servers are currently busy. Please try again after some time.")
 
     unique_sources = {}
     for source in sources:
