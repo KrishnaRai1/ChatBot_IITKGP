@@ -1,0 +1,25 @@
+Model,Prompt,Users,Latency,Tokens,Tokens/sec,CPU %,RAM (GB)
+llama3,Explain IIT KGP admission proc,1,84.33071446418762,398.0,4.719514147707322,4.9,13.12631607055664
+llama3,Explain IIT KGP admission proc,1,99.01176333427429,,,,
+llama3,Explain IIT KGP admission proc,5,322.79970397949216,,,,
+llama3,Explain IIT KGP admission proc,10,645.4947518110275,,,,
+llama3,What are hostel rules in IIT K,1,88.87936353683472,419.0,4.714255180578017,13.0,13.635089874267578
+llama3,What are hostel rules in IIT K,1,84.13889741897583,,,,
+llama3,What are hostel rules in IIT K,5,205.64037337303162,,,,
+llama3,What are hostel rules in IIT K,10,403.92004494667054,,,,
+llama3,Explain course registration sy,1,99.42469811439514,462.0,4.646732741078442,21.8,13.881309509277344
+llama3,Explain course registration sy,1,80.54193711280823,,,,
+llama3,Explain course registration sy,5,268.78339943885805,,,,
+llama3,Explain course registration sy,10,494.96466608047484,,,,
+mistral,Explain IIT KGP admission proc,1,67.77424621582031,307.0,4.529744219100412,6.6,14.183235168457031
+mistral,Explain IIT KGP admission proc,1,53.05698084831238,,,,
+mistral,Explain IIT KGP admission proc,5,154.53310279846193,,,,
+mistral,Explain IIT KGP admission proc,10,296.80393505096436,,,,
+mistral,What are hostel rules in IIT K,1,61.54003620147705,296.0,4.809876923551364,8.4,13.653350830078125
+mistral,What are hostel rules in IIT K,1,45.30572009086609,,,,
+mistral,What are hostel rules in IIT K,5,167.8663767337799,,,,
+mistral,What are hostel rules in IIT K,10,334.6036728143692,,,,
+mistral,Explain course registration sy,1,65.75369572639465,364.0,5.535810511923579,11.3,13.639854431152344
+mistral,Explain course registration sy,1,75.08080124855042,,,,
+mistral,Explain course registration sy,5,199.2143021583557,,,,
+mistral,Explain course registration sy,10,367.0233252763748,,,,

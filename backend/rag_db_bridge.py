@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import TypedDict, List, Dict
 import chromadb
 from langgraph.graph import StateGraph, END
-from langchain_ollama import ChatOllama
+from openai import OpenAI
 from langchain_chroma import Chroma
 from langchain_core.embeddings import Embeddings
 from sentence_transformers import SentenceTransformer
@@ -210,12 +210,27 @@ class RAGState(TypedDict):
 
 # ─── LLM ──────────────────────────────────────────────────────────────────────
 
-_llm = ChatOllama(
-    model    = "gpt-oss:120b",
-    base_url = os.getenv("OLLAMA_BASE_URL"),
-    api_key  = os.getenv("OLLAMA_API_KEY"),
-    temperature = 0.1,
+LLM_MODEL = os.getenv("LLM_MODEL", "llama-3.3-70b-versatile")
+
+# Groq / OpenAI-compatible client (used for final answer generation)
+groq_client = OpenAI(
+    api_key=os.getenv("GROQ_API_KEY") or os.getenv("OPENAI_API_KEY"),
+    base_url=os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1"),
 )
+
+
+def _sanitize_text(s: str, max_len: int = 32000) -> str:
+    if not isinstance(s, str):
+        return ""
+    # Remove non-printable/control characters and trim
+    cleaned = re.sub(r"[\x00-\x1f\x7f]+", " ", s)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    if len(cleaned) > max_len:
+        return cleaned[:max_len]
+    return cleaned
+
+
+
 
 SYSTEM_PROMPT = """You are an assistant answering questions about IIT Kharagpur university regulations.
 
@@ -284,8 +299,25 @@ def generate(state: RAGState) -> RAGState:
     # Append current question
     messages.append({"role": "user", "content": state["question"]})
 
-    response        = _llm.invoke(messages)
-    state["answer"] = response.content
+    # sanitize messages
+    for m in messages:
+        if "content" in m:
+            m["content"] = _sanitize_text(m["content"], max_len=11000)
+
+    try:
+        response = groq_client.chat.completions.create(
+            model=LLM_MODEL,
+            messages=messages,
+            temperature=float(os.getenv("LLM_TEMPERATURE", 0.0)),
+            max_tokens=int(os.getenv("LLM_MAX_TOKENS", 1024)),
+        )
+        answer = response.choices[0].message.content.strip()
+        state["answer"] = (
+            answer if answer else f"I don't have enough information in the {state['category']} regulations to answer this."
+        )
+    except Exception as e:
+        print(f"└── ✗ Generation execution crash exception: {e}")
+        state["answer"] = "An unexpected generation delay occurred. Please try rephrasing your question."
     return state
 
 # ─── Graph ────────────────────────────────────────────────────────────────────
