@@ -115,7 +115,7 @@ OLLAMA_OPTIONS = {
 # )
 
 client = OpenAI(
-    api_key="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",
+    api_key=os.environ.get("OPENROUTER_API_KEY", ""),
     base_url="https://openrouter.ai/api/v1",
 )
 
@@ -2435,7 +2435,7 @@ OLLAMA_OPTIONS = {
 # )
 
 client = OpenAI(
-    api_key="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",
+    api_key=os.environ.get("OPENROUTER_API_KEY", ""),
     base_url="https://openrouter.ai/api/v1",
 )
 
@@ -3089,7 +3089,7 @@ def ask(category: str, question: str, history: List[Dict] = []):
 # # )
 
 # client = OpenAI(
-#     api_key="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",
+#     api_key=os.environ.get("OPENROUTER_API_KEY", ""),
 #     base_url="https://openrouter.ai/api/v1",
 # )
 
